@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
-import 'screens/recipes_screen.dart';
+
+import 'screens/home_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: RecipesScreen(),
+      title: 'Բաղադրատոմսեր',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
+        useMaterial3: true,
+      ),
+      home: const HomeScreen(),
     );
   }
 }

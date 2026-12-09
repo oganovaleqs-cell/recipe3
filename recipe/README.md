@@ -18,3 +18,24 @@ Inch sxalner karox en linel, ev ov e dranq cuyc talis ogtatirojy
 
 Karox en linel tarber sxalner՝ orinak internet chlini, servery 10 vayrkyanum chpatasxani (timeout), serveric 200-ic tarber status ga (orinak 404 kam 500), kam JSON-i mej tvyalnery sxal tipov gan։ Es sax sxalnery brnvum u qcvum en repository-i mej, isk ogtatirojy dranq cuyc e talis ekranin gtnvox FutureBuilder-y՝ ErrorView widget-i mijocov 
 (vortex naev «Krkin porcek» kochaky ka)։
+# Baxadratomser (Flutter Recipe App — Part 2)
+
+Flutter bjjayin havelvac՝ baxadratomseri cucakov, sirelineri karavarmamb (`Provider`), sxalneri mshakmamb (`RecipeException` + `ErrorView`), `Hero` ev `AnimatedScale` animacianerov, `SliverAppBar`-ov ev `IndexedStack` navigaciayov։
+
+## Himnakan hnaravorutyunner
+
+* **State Management (`Provider`)**: `FavoritesProvider` (`ChangeNotifier`)՝ `Set<int>`-ov sirvac baxadratomseri ID-nery pahelu hamar, `context.select` ev `context.read` ogtagorcmamb։
+* **API ev sxalneri mshakum**: `ApiRecipeRepository` (`http` + `10s` timeout), loger (`📡 GET /recipes → 200 · 30 բաղադրատոմս`) ev `RecipeException`՝ interneti, timeout-i, `404` ev serveri sxalneri hstak haxordagrutyunnerov։
+* **UI ev animacianer**:
+  * 2 syunakov `GridView` (`RecipeCard`)՝ mug gradientov, `⭐` gnahatakanov, ropenerov ev `Hero` nkarov։
+  * `FavoriteButton`՝ `AnimatedScale` animaciayov։
+  * `FavoritesScreen`՝ datark vichaki ekranov ev sirelineric hanelis `SnackBar` («Chexarkel» kochakov)։
+  * `RecipeDetailsScreen`՝ `CustomScrollView` + `SliverAppBar`, `Chip`-er, `✓` baxadrichner ev `CircleAvatar` qayler։
+  * `HomeScreen`՝ `NavigationBar`, `Badge` sirelineri qanakov ev `IndexedStack`։
+
+## Gorcarkum ev stugum
+
+```bash
+flutter pub get
+flutter analyze
+flutter runfi 

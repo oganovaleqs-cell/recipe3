@@ -26,8 +26,8 @@ class _RecipesScreenState extends State<RecipesScreen> {
   Future<List<Recipe>> _load() {
     final q = _controller.text.trim();
     return q.isEmpty
-        ? recipeRepository.fetchRecipes()
-        : recipeRepository.searchRecipes(q);
+        ? RepositoryProvider.recipeRepository.fetchRecipes()
+        : RepositoryProvider.recipeRepository.searchRecipes(q);
   }
 
   void _reload() => setState(() => _future = _load());
@@ -104,10 +104,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => RecipeDetailsScreen(
-                              id: r.id,
-                              repository: recipeRepository,
-                            ),
+                            builder: (_) => RecipeDetailsScreen(recipe: r),
                           ),
                         );
                       },
